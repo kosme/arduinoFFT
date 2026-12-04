@@ -507,11 +507,13 @@ template <typename T> double ArduinoFFT<T>::sqrt_internal(double x) const {
 }
 #endif
 
+// Each factor is the inverse of the window's mean value (its coherent gain)
+// taken over 512 samples, times 2.0. The hann entry is 1024 / 511 * 2.0.
 template <typename T>
 const T ArduinoFFT<T>::_WindowCompensationFactors[11] = {
     2.0,          // 1.0000000000 * 2.0, // rectangle (Box car)
     3.7098686556, // 1.8549343278 * 2.0, // hamming
-    3.7109453796, // 1.8554726898 * 2.0, // hann
+    4.0078277886, // 2.0039138943 * 2.0, // hann
     4.0078372158, // 2.0039186079 * 2.0, // triangle (Bartlett)
     5.6326344068, // 2.8163172034 * 2.0, // nuttall
     4.734694872,  // 2.3673474360 * 2.0, // blackman
