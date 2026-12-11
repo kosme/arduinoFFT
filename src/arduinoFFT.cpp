@@ -193,11 +193,7 @@ void ArduinoFFT<T>::majorPeak(T *vData, uint_fast16_t samples,
   T delta = 0.5 * ((vData[IndexOfMaxY - 1] - vData[IndexOfMaxY + 1]) /
                    (vData[IndexOfMaxY - 1] - (2.0 * vData[IndexOfMaxY]) +
                     vData[IndexOfMaxY + 1]));
-  if (IndexOfMaxY == (samples >> 1)) { // To improve calculation on edge values
-    *frequency = ((IndexOfMaxY + delta) * samplingFrequency) / (samples);
-  } else {
-    *frequency = ((IndexOfMaxY + delta) * samplingFrequency) / (samples - 1);
-  }
+  *frequency = ((IndexOfMaxY + delta) * samplingFrequency) / samples;
   // returned value: interpolated frequency peak apex
   if (magnitude != nullptr) {
 #if defined(ESP8266) || defined(ESP32)
