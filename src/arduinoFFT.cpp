@@ -274,6 +274,9 @@ void ArduinoFFT<T>::setArrays(T *vReal, T *vImag, uint_fast16_t samples) {
       delete[] _precompiledWindowingFactors;
     }
     _precompiledWindowingFactors = new T[samples / 2];
+    // The new buffer holds no factors yet; the next windowing() call has to
+    // compute them instead of reusing the old ones.
+    _isPrecompiled = false;
   }
 }
 
